@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Report</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #87ceeb, #f0f8ff);
+      color: #333;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 5px;
+      color: #ff6600;
+      animation: fadeIn 2s ease-in;
+    }
+
+    h2 {
+      font-weight: normal;
+      color: #444;
+      margin-bottom: 20px;
+      animation: fadeIn 3s ease;
+    }
+
+    input {
+      padding: 12px;
+      width: 250px;
+      border-radius: 20px;
+      border: 2px solid #ffa500;
+      font-size: 1rem;
+      transition: 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #ff6600;
+      box-shadow: 0 0 12px rgba(255, 165, 0, 0.7);
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 20px;
+      background: #ff6600;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      animation: bounce 2s infinite;
+    }
+
+    button:hover {
+      background: #e65c00;
+      transform: scale(1.05);
+    }
+
+    #main {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      width: 70%;
+      max-width: 500px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: slideUp 1.5s ease;
+    }
+
+    /* Sky Icons */
+    .cloud {
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.7;
+      top: 60px;
+      animation: moveCloud 25s linear infinite;
+    }
+
+    .cloud2 {
+      position: absolute;
+      font-size: 4rem;
+      opacity: 0.6;
+      top: 120px;
+      animation: moveCloud 40s linear infinite;
+    }
+
+    .cloud3 {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.8;
+      top: 180px;
+      animation: moveCloud 30s linear infinite;
+    }
+
+    .sun {
+      position: absolute;
+      top: 30px;
+      right: 50px;
+      font-size: 3rem;
+      color: gold;
+      animation: spin 20s linear infinite;
+    }
+
+    .moon {
+      position: absolute;
+      top: 40px;
+      left: 50px;
+      font-size: 2.5rem;
+      color: silver;
+      animation: spin 25s linear infinite;
+    }
+
+    /* Raindrops */
+    .raindrop {
+      position: absolute;
+      top: -20px;
+      font-size: 1.2rem;
+      color: #1e90ff;
+      animation: fall 3s linear infinite;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes moveCloud {
+      from { left: -150px; }
+      to { left: 110%; }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fall {
+      from { top: -20px; opacity: 1; }
+      to { top: 100vh; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sky Icons -->
+  <div class="cloud">☁</div>
+  <div class="cloud2">☁</div>
+  <div class="cloud3">☁</div>
+  <div class="sun">🌞</div>
+  <div class="moon">🌙</div>
+
+  <!-- Raindrops -->
+  <div class="raindrop" style="left:20%;">💧</div>
+  <div class="raindrop" style="left:40%; animation-delay: 0.5s;">💧</div>
+  <div class="raindrop" style="left:60%; animation-delay: 1s;">💧</div>
+  <div class="raindrop" style="left:80%; animation-delay: 1.5s;">💧</div>
+  <div class="raindrop" style="left:30%; animation-delay: 2s;">💧</div>
+
+  <h1>Weather Reports</h1>
+  <h2>Search city to check weather 🌍</h2>
+
+  <input type="text" name="city" id="city" placeholder="Enter city name...">
+  <button onclick="getWeatherByCity()">Get Weather</button>
+
+  <div id="main">
+    <p>⛅ Weather info will appear here</p>
+  </div>
+
+  <script src="weather.js"></script>
+</body>
+</html>
